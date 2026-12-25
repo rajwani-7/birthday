@@ -3,12 +3,13 @@
   const $ = (s) => document.querySelector(s);
   const names = cfg.name || 'Beautiful';
   document.title = `Happy Birthday, ${names} ♡`;
-  $(".hero h1").innerHTML = `Heyy handsome, <em>happiest birthday Jenilll!</em>`;
+  $(".hero h1").innerHTML = `<em>happiest birthday Jenilll!</em>`;
   $('#birthdayMessage').textContent = cfg.birthdayMessage || '';
   const photoImgs = document.querySelectorAll('.photo img');
   photoImgs.forEach((img,i) => { if(cfg.photos?.[i]) img.src = cfg.photos[i]; });
   document.querySelectorAll('.caption').forEach((el,i) => { if(cfg.captions?.[i]) el.textContent=cfg.captions[i]; });
   const letter = cfg.letter || '';
+  $('.letter-heading').hidden = true;
   const audio = $('#music'); audio.src = cfg.music || '/music/birthday.mp3';
   const musicBtn = $('#musicBtn');
   let musicStarted = false;
