@@ -24,3 +24,7 @@
 .candle-row.blow:before{animation:wind-line .95s ease-out both}
 @keyframes wind-gust{0%{opacity:0;transform:translateX(-15px) scaleX(.45)}12%{opacity:1}72%{opacity:.95}100%{opacity:0;transform:translateX(145px) scaleX(1.6)}}
 @keyframes wind-line{0%{opacity:0;transform:translateX(-18px) scaleX(.5)}15%{opacity:.95}75%{opacity:.75}100%{opacity:0;transform:translateX(142px) scaleX(1.35)}}
+
+/* Keep later sections hidden until their button is clicked. */
+section[hidden]{display:none!important}.next-page{margin-top:28px}
+

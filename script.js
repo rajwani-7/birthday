@@ -3,7 +3,7 @@
   const $ = (s) => document.querySelector(s);
   const names = cfg.name || 'Beautiful';
   document.title = `Happy Birthday, ${names} ♡`;
-  $('.hero h1').innerHTML = `Hey, <em>${escapeHtml(names)}.</em>`;
+  $(".hero h1").innerHTML = `Heyy handsome, <em>happiest birthday Jenilll!</em>`;
   $('#birthdayMessage').textContent = cfg.birthdayMessage || '';
   const photoImgs = document.querySelectorAll('.photo img');
   photoImgs.forEach((img,i) => { if(cfg.photos?.[i]) img.src = cfg.photos[i]; });
@@ -19,7 +19,9 @@
     } catch { toast('Add music/birthday.mp3 to include your song ♡'); }
   });
   audio.addEventListener('error',()=>{ if(musicStarted) toast('Add music/birthday.mp3 to include your song ♡'); musicBtn.classList.remove('playing'); $('#musicLabel').textContent='Music'; });
-  $('#openBtn').addEventListener('click',()=>{ $('#cake').scrollIntoView({behavior:'smooth'}); startMusic(); });
+  $('#openBtn').addEventListener('click',()=>{ showPage('cake'); startMusic(); });
+  document.querySelectorAll('.next-page').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.next)));
+  function showPage(id){const page=document.getElementById(id);if(!page)return;page.hidden=false;if(id==='final')document.getElementById('siteFooter').hidden=false;page.scrollIntoView({behavior:'smooth',block:'start'});}
   async function startMusic(){try{await audio.play();musicStarted=true;musicBtn.classList.add('playing');$('#musicLabel').textContent='Playing'}catch{}}
   $('#lightBtn').addEventListener('click',()=>{const flames=[...document.querySelectorAll('.flame')];const light=flames.some(f=>f.classList.contains('off'));flames.forEach(f=>f.classList.toggle('off',!light));$('#lightBtn').innerHTML=light?'✦ &nbsp; Blow the candles':'✦ &nbsp; Light the candles';$('#cakeMessage').textContent=light?'A little light for your very special day ✨':'The candles are out. Make a wish...'});
   $('#wishBtn').addEventListener('click',()=>{const flames=[...document.querySelectorAll('.flame')];const row=document.querySelector('.candle-row');row.classList.remove('blow');void row.offsetWidth;row.classList.add('blow');flames.forEach((f,i)=>setTimeout(()=>f.classList.add('off'),220+i*100));$('#lightBtn').innerHTML='✦ &nbsp; Light the candles';$('#cakeMessage').textContent='Make a wish, handsome... 😊';toast('Whoosh! Make a wish 😊')});
